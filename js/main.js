@@ -1,27 +1,44 @@
+const bienvenido = "Bienvenido";
 
-const nombreProducto = prompt("Ingrese el nombre del producto:");
+alert(bienvenido);
 
-const stockActual = Number(
-    prompt("Ingrese la cantidad actual de stock:")
-);
+let continuar = "si";
 
-const unidadesIngresadas = Number(
-    prompt("Ingrese la cantidad de unidades que ingresaron:")
-);
+while (continuar.toLowerCase() === "si") {
 
+    let nombreProducto = prompt("Ingrese el nombre del producto:");
 
-const stockActualizado = stockActual + unidadesIngresadas;
+    let stockActual = Number(
+        prompt("Ingrese la cantidad actual de stock:")
+    );
 
+    let unidadesIngresadas = Number(
+        prompt("Ingrese la cantidad de unidades que ingresaron:")
+    );
 
-console.log("Producto: " + nombreProducto);
-console.log("Stock anterior: " + stockActual);
-console.log("Unidades ingresadas: " + unidadesIngresadas);
-console.log("Stock actualizado: " + stockActualizado);
+    let stockActualizado = stockActual + unidadesIngresadas;
 
+    console.log(bienvenido);
+    console.log("Producto: " + nombreProducto);
+    console.log("Stock anterior: " + stockActual);
+    console.log("Unidades ingresadas: " + unidadesIngresadas);
+    console.log("Stock actualizado: " + stockActualizado);
 
-alert(
-    "Producto: " + nombreProducto +
-    "\nStock anterior: " + stockActual +
-    "\nUnidades ingresadas: " + unidadesIngresadas +
-    "\nStock actualizado: " + stockActualizado
-);
+    if (stockActualizado < 5) {
+        alert(
+            "Producto: " + nombreProducto +
+            "\nStock actualizado: " + stockActualizado +
+            "\n!! Stock crítico. Es necesario reponer."
+        );
+    } else {
+        alert(
+            "Producto: " + nombreProducto +
+            "\nStock actualizado: " + stockActualizado +
+            "\nPositivo Stock suficiente."
+        );
+    }
+
+    continuar = prompt("¿Desea cargar otro producto? Escriba SI o NO:");
+}
+
+alert("Control de stock finalizado.");
